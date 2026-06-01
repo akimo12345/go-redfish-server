@@ -1,9 +1,7 @@
 services:
   redfish-server:
-    build: .
+    image: go-redfish-server
     container_name: go-redfish-server
     ports:
       - "8443:8443"
-    environment:
-      - PORT=8443
     restart: unless-stopped

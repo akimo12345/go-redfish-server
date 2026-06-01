@@ -1,1 +1,12 @@
-RlJPTSBnb2xhbmc6MS4yMi1hbHBpbmUgQVMgYnVpbGRlcgpXT1JLRElSIC9hcHAKQ09QWSBnby5tb2QgLi8KUlVOIGdvIG1vZCBkb3dubG9hZApDT1BZIC4gLgpSVU4gQ0dPX0VOQUJMRUQ9MCBnbyBidWlsZCAtbyAvcmVkZmlzaC1zZXJ2ZXIgLi9jbWQvc2VydmVyLwoKRlJPTSBhbHBpbmU6My4xOQpSVU4gYXBrIC0tbm8tY2FjaGUgYWRkIGNhLWNlcnRpZmljYXRlcwpDT1BZIC0tZnJvbT1idWlsZGVyIC9yZWRmaXNoLXNlcnZlciAvdXNyL2xvY2FsL2Jpbi9yZWRmaXNoLXNlcnZlcgpFWFBPU0UgODQ0MwpFTlRSWVBPSU5UIFsicmVkZmlzaC1zZXJ2ZXIiXQo=
+FROM golang:1.22-alpine AS builder
+WORKDIR /app
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN CGO_ENABLED=0 go build -ldflags="-s -w" -o /redfish-server .
+
+FROM scratch
+COPY --from=builder /redfish-server /redfish-server
+COPY etc/config.yaml /etc/config.yaml
+EXPOSE 8443
+ENTRYPOINT ["/redfish-server", "serve", "-c", "/etc/config.yaml"]

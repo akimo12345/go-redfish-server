@@ -1,0 +1,915 @@
+basePath: /redfish/v1
+definitions:
+  api.Collection:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      Members:
+        items:
+          $ref: '#/definitions/api.Link'
+        type: array
+      Members@odata.count:
+        type: integer
+      Name:
+        type: string
+    type: object
+  api.ErrorResponse:
+    properties:
+      error:
+        $ref: '#/definitions/api.RedfishError'
+    type: object
+  api.Link:
+    properties:
+      '@odata.id':
+        type: string
+    type: object
+  api.RedfishError:
+    properties:
+      code:
+        type: string
+      message:
+        type: string
+    type: object
+  api.accountServiceOutput:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      Accounts:
+        $ref: '#/definitions/api.Link'
+      Id:
+        type: string
+      MaxPasswordLength:
+        type: integer
+      MinPasswordLength:
+        type: integer
+      Name:
+        type: string
+    type: object
+  api.chassisOutput:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      ChassisType:
+        type: string
+      Id:
+        type: string
+      Name:
+        type: string
+      Sensors:
+        $ref: '#/definitions/api.Link'
+      Status:
+        $ref: '#/definitions/api.statusField'
+    type: object
+  api.createAccountInput:
+    properties:
+      Password:
+        example: MyPassw0rd
+        type: string
+      RoleId:
+        example: Operator
+        type: string
+      UserName:
+        example: newuser
+        type: string
+    type: object
+  api.createSessionInput:
+    properties:
+      Password:
+        example: Passw0rd!
+        type: string
+      UserName:
+        example: admin
+        type: string
+    type: object
+  api.eventServiceOutput:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      Id:
+        type: string
+      Name:
+        type: string
+      ServerSentEventUri:
+        type: string
+      ServiceEnabled:
+        type: boolean
+    type: object
+  api.managerOutput:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      DateTime:
+        type: string
+      FirmwareVersion:
+        type: string
+      Id:
+        type: string
+      ManagerType:
+        type: string
+      Model:
+        type: string
+      Name:
+        type: string
+      PowerState:
+        type: string
+      Status:
+        $ref: '#/definitions/api.statusField'
+    type: object
+  api.resetAction:
+    properties:
+      '@Redfish.ActionInfo':
+        type: string
+      target:
+        type: string
+    type: object
+  api.resetInput:
+    properties:
+      ResetType:
+        example: ForceRestart
+        type: string
+    type: object
+  api.serviceRootOutput:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      AccountService:
+        $ref: '#/definitions/api.Link'
+      Chassis:
+        $ref: '#/definitions/api.Link'
+      EventService:
+        $ref: '#/definitions/api.Link'
+      Id:
+        type: string
+      Managers:
+        $ref: '#/definitions/api.Link'
+      Name:
+        type: string
+      RedfishVersion:
+        type: string
+      SessionService:
+        $ref: '#/definitions/api.Link'
+      Systems:
+        $ref: '#/definitions/api.Link'
+      UUID:
+        type: string
+    type: object
+  api.sessionServiceOutput:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      Id:
+        type: string
+      Name:
+        type: string
+      ServiceEnabled:
+        type: boolean
+      SessionTimeout:
+        type: integer
+      Sessions:
+        $ref: '#/definitions/api.Link'
+    type: object
+  api.statusField:
+    properties:
+      Health:
+        type: string
+      State:
+        type: string
+    type: object
+  api.systemActions:
+    properties:
+      '#ComputerSystem.Reset':
+        $ref: '#/definitions/api.resetAction'
+    type: object
+  api.systemOutput:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      Actions:
+        $ref: '#/definitions/api.systemActions'
+      Id:
+        type: string
+      Name:
+        type: string
+      PowerState:
+        type: string
+      Status:
+        $ref: '#/definitions/api.statusField'
+    type: object
+  api.updateAccountInput:
+    properties:
+      Enabled:
+        type: boolean
+      Password:
+        example: NewP4ssw0rd
+        type: string
+      RoleId:
+        example: Operator
+        type: string
+    type: object
+  storages.Account:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      Enabled:
+        type: boolean
+      Id:
+        type: string
+      Locked:
+        type: boolean
+      RoleId:
+        type: string
+      UserName:
+        type: string
+    type: object
+  storages.Sensor:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      Id:
+        type: string
+      Name:
+        type: string
+      Reading:
+        type: number
+      ReadingUnits:
+        type: string
+      Status:
+        $ref: '#/definitions/storages.SensorStatus'
+      Thresholds:
+        $ref: '#/definitions/storages.Thresholds'
+    type: object
+  storages.SensorStatus:
+    properties:
+      Health:
+        type: string
+      State:
+        type: string
+    type: object
+  storages.Session:
+    properties:
+      '@odata.id':
+        type: string
+      '@odata.type':
+        type: string
+      Id:
+        type: string
+      Name:
+        type: string
+      Roles:
+        items:
+          type: string
+        type: array
+      UserName:
+        type: string
+    type: object
+  storages.Threshold:
+    properties:
+      Reading:
+        type: number
+    type: object
+  storages.Thresholds:
+    properties:
+      UpperCaution:
+        $ref: '#/definitions/storages.Threshold'
+      UpperCritical:
+        $ref: '#/definitions/storages.Threshold'
+    type: object
+host: localhost:8443
+info:
+  contact:
+    email: ocis_admin@asus.com
+    name: OCIS Team
+  description: |-
+    A lightweight Redfish API mock server simulating a BMC (Baseboard Management Controller).
+    Supports Systems, Chassis, Managers, Sensors, Account/Session management, and SSE events.
+  title: Go Redfish Mock Server API
+  version: 1.0.0
+paths:
+  /AccountService:
+    get:
+      description: Returns the Account Service resource with password policy.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.accountServiceOutput'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Get Account Service
+      tags:
+      - AccountService
+  /AccountService/Accounts:
+    get:
+      description: Returns the collection of user accounts.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Collection'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: List Accounts
+      tags:
+      - AccountService
+    post:
+      consumes:
+      - application/json
+      description: Create a new user account. Requires Administrator role.
+      parameters:
+      - description: Account info
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.createAccountInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/storages.Account'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Create Account
+      tags:
+      - AccountService
+  /AccountService/Accounts/{accountId}:
+    delete:
+      description: Delete a user account. Requires Administrator role.
+      parameters:
+      - description: Account ID
+        in: path
+        name: accountId
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Delete Account
+      tags:
+      - AccountService
+    get:
+      description: Returns a specific user account.
+      parameters:
+      - description: Account ID (username)
+        in: path
+        name: accountId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/storages.Account'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Get Account
+      tags:
+      - AccountService
+    patch:
+      consumes:
+      - application/json
+      description: Modify an existing user account (password, role, enabled).
+      parameters:
+      - description: Account ID
+        in: path
+        name: accountId
+        required: true
+        type: string
+      - description: Fields to update
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.updateAccountInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/storages.Account'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Update Account
+      tags:
+      - AccountService
+  /Chassis:
+    get:
+      description: Returns the collection of chassis enclosures.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Collection'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: List Chassis
+      tags:
+      - Chassis
+  /Chassis/{chassisId}:
+    get:
+      description: Returns a specific chassis resource.
+      parameters:
+      - description: Chassis ID
+        in: path
+        name: chassisId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.chassisOutput'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Get Chassis
+      tags:
+      - Chassis
+  /Chassis/{chassisId}/Sensors:
+    get:
+      description: Returns the collection of sensors for a chassis.
+      parameters:
+      - description: Chassis ID
+        in: path
+        name: chassisId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Collection'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: List Sensors
+      tags:
+      - Chassis
+  /Chassis/{chassisId}/Sensors/{sensorId}:
+    get:
+      description: Returns a specific sensor reading with thresholds.
+      parameters:
+      - description: Chassis ID
+        in: path
+        name: chassisId
+        required: true
+        type: string
+      - description: Sensor ID
+        in: path
+        name: sensorId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/storages.Sensor'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Get Sensor
+      tags:
+      - Chassis
+  /EventService:
+    get:
+      description: Returns the Event Service resource with SSE endpoint.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.eventServiceOutput'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Get Event Service
+      tags:
+      - EventService
+  /EventService/SSE:
+    get:
+      description: Subscribe to real-time BMC events via SSE.
+      produces:
+      - text/event-stream
+      responses:
+        "200":
+          description: SSE stream
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Server-Sent Events Stream
+      tags:
+      - EventService
+  /Managers:
+    get:
+      description: Returns the collection of BMC managers.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Collection'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: List Managers
+      tags:
+      - Managers
+  /Managers/{managerId}:
+    get:
+      description: Returns a specific BMC manager resource.
+      parameters:
+      - description: Manager ID
+        in: path
+        name: managerId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.managerOutput'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Get Manager
+      tags:
+      - Managers
+  /SessionService:
+    get:
+      description: Returns the Session Service resource.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.sessionServiceOutput'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Get Session Service
+      tags:
+      - SessionService
+  /SessionService/Sessions:
+    get:
+      description: Returns all active sessions.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Collection'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: List Sessions
+      tags:
+      - SessionService
+    post:
+      consumes:
+      - application/json
+      description: Authenticate and obtain an X-Auth-Token for subsequent API calls.
+      parameters:
+      - description: Credentials
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.createSessionInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          headers:
+            Location:
+              description: Session URI
+              type: string
+            X-Auth-Token:
+              description: Session token
+              type: string
+          schema:
+            $ref: '#/definitions/storages.Session'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      summary: Create Session (Login)
+      tags:
+      - SessionService
+  /SessionService/Sessions/{sessionId}:
+    delete:
+      description: Delete a session to invalidate the token.
+      parameters:
+      - description: Session ID
+        in: path
+        name: sessionId
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Delete Session (Logout)
+      tags:
+      - SessionService
+  /Systems:
+    get:
+      description: Returns the collection of managed computer systems.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.Collection'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: List Computer Systems
+      tags:
+      - Systems
+  /Systems/{systemId}:
+    get:
+      description: Returns a specific computer system resource with power state and
+        actions.
+      parameters:
+      - description: System ID
+        in: path
+        name: systemId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.systemOutput'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Get Computer System
+      tags:
+      - Systems
+  /Systems/{systemId}/Actions/ComputerSystem.Reset:
+    post:
+      consumes:
+      - application/json
+      description: Perform a power action (On, ForceOff, GracefulShutdown, ForceRestart,
+        GracefulRestart, PowerCycle).
+      parameters:
+      - description: System ID
+        in: path
+        name: systemId
+        required: true
+        type: string
+      - description: Reset action
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.resetInput'
+      produces:
+      - application/json
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Reset Computer System
+      tags:
+      - Systems
+  /Systems/{systemId}/ResetActionInfo:
+    get:
+      description: Returns the allowable reset types for the system.
+      parameters:
+      - description: System ID
+        in: path
+        name: systemId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/api.ErrorResponse'
+      security:
+      - XAuthToken: []
+      summary: Get Reset Action Info
+      tags:
+      - Systems
+  /redfish/v1:
+    get:
+      description: Returns the Redfish Service Root, the entry point for all API discovery.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.serviceRootOutput'
+      summary: Get Service Root
+      tags:
+      - ServiceRoot
+securityDefinitions:
+  XAuthToken:
+    description: Session token obtained from POST /redfish/v1/SessionService/Sessions
+    in: header
+    name: X-Auth-Token
+    type: apiKey
+swagger: "2.0"

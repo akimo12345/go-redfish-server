@@ -1,0 +1,28 @@
+version: 1.0.0
+kind: GoRedfishServer
+
+server:
+  host: 0.0.0.0
+  port: 8443
+
+admin:
+  username: admin
+  password: "Passw0rd!"
+  role: Administrator
+
+sensor:
+  interval_seconds: 5
+  temperature_fluctuation: 2.0
+  fan_fluctuation: 200.0
+
+session:
+  timeout_seconds: 3600
+
+account:
+  min_password_length: 8
+  max_password_length: 20
+
+bmc:
+  uuid: "a1b2c3d4-e5f6-7890-abcd-ef1234567890"
+  firmware_version: "1.0.0"
+  model: GoRedfishServer
